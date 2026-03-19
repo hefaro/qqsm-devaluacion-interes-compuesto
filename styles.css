@@ -1,0 +1,328 @@
+body {
+    font-family: Arial, sans-serif;
+    color: #f0f6fc;
+    margin: 0;
+    padding: 0; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    min-height: 100vh;
+    
+    background-image: url('recursos/fondo.jpg'); 
+    background-size: cover; 
+    background-position: center center; 
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+}
+
+.contenedor-juego {
+    display: flex; 
+    width: 90%;
+    max-width: 1200px;
+    gap: 20px;
+    margin-top: 5vh; 
+    margin-bottom: 20px;
+}
+
+.pregunta-seccion {
+    flex-grow: 1;
+    background-color: rgba(22, 27, 34, 0.1); 
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8); 
+}
+
+
+/* Este es el bloque con el fondo añadido */
+.pregunta-texto {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 40px;
+    padding: 20px;
+    border: 2px solid #586069; /* Unificamos el color del borde con las opciones */
+    background-color: #21262d; /* <-- LÍNEA AÑADIDA */
+    border-radius: 8px;
+    text-align: center;
+    min-height: 80px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.opciones-contenedor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.opcion {
+    background-color: #21262d;
+    color: #f0f6fc;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    border: 2px solid #586069;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+    text-align: left;
+    min-height: 60px; 
+}
+
+.opcion:hover {
+    background-color: #30363d;
+    border-color: #8b949e;
+}
+
+.opcion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.opcion.correcta {
+    background-color: #2ea44f; 
+    border-color: #2ea44f;
+    animation: pulse-correct 1s infinite alternate;
+}
+
+.opcion.incorrecta {
+    background-color: #f85149; 
+    border-color: #f85149;
+}
+
+.info-seccion {
+    width: 300px; 
+    background-color: rgba(22, 27, 34, 0.1); 
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    min-height: 80vh; 
+}
+
+.comodines-contenedor {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.marcador-contenedor {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    text-align: center;
+    flex-grow: 1;
+}
+
+/* === AÑADIDO: Estilos para la lista de premios (para que quepan 10) === */
+#marcador-lista {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+#marcador-lista li {
+    padding: 4px 8px; /* Un poco más compacto */
+    margin-bottom: 3px;
+    border-radius: 4px;
+    font-size: 0.95em; /* Ligeramente más pequeño */
+    font-weight: bold;
+    color: #8b949e; /* Gris por defecto (niveles futuros) */
+    transition: all 0.3s;
+}
+
+#marcador-lista li.nivel-superado {
+    color: #58a6ff; /* Azul (niveles superados) */
+    opacity: 0.7;
+}
+
+#marcador-lista li.nivel-actual {
+    background-color: #f85149; /* Rojo (nivel actual) */
+    color: white;
+    transform: scale(1.05);
+}
+
+/* === AÑADIDO: Estilo para los niveles "Seguro" === */
+#marcador-lista li.nivel-seguro {
+    color: #c9d1d9; /* Blanco/Gris claro (resalta sobre los grises) */
+    border: 1px dashed #50555c;
+}
+
+#marcador-lista li.nivel-seguro.nivel-superado {
+    color: #2ea44f; /* Verde (seguro alcanzado) */
+    border-color: #2ea44f;
+    opacity: 1;
+}
+/* === FIN DE AÑADIDOS === */
+
+
+.comodin {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #586069;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.comodin:hover:not(:disabled) {
+    background-color: #6a737d;
+}
+
+.comodin:disabled {
+    background-color: #30363d;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+#iniciar-juego {
+    width: 100%;
+    padding: 15px;
+    background-color: #30a7d8;
+    color: white;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#iniciar-juego:hover {
+    background-color: #2284af;
+}
+
+@keyframes pulse-correct {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.02); }
+}
+
+@media (max-width: 768px) {
+    .contenedor-juego {
+        flex-direction: column; 
+        width: 95%; 
+        margin-top: 20px;
+        gap: 15px;
+    }
+
+    .info-seccion {
+        width: 100%; 
+        order: -1; 
+        min-height: auto; 
+    }
+
+    .pregunta-texto {
+        font-size: 1.4em;
+        min-height: 60px;
+    }
+
+    .opcion {
+        padding: 12px 15px;
+        font-size: 1em;
+        min-height: 50px;
+    }
+
+    .opciones-contenedor {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+#timer-contenedor {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #f0f6fc;
+    text-align: center;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    border: 1px solid #50555c;
+}
+
+#timer-display {
+    color: #30a7d8; 
+    transition: transform 0.2s, color 0.2s;
+}
+
+#timer-contenedor.advertencia #timer-display {
+    color: #f85149; 
+    transform: scale(1.1);
+    animation: pulse-timer 1s infinite alternate;
+}
+
+@keyframes pulse-timer {
+    0% { transform: scale(1.05); }
+    100% { transform: scale(1.15); }
+}
+
+.status-mensaje {
+    font-size: 0.9em;
+    color: #8b949e; 
+    margin-top: 10px;
+    text-align: center;
+    min-height: 20px; 
+}
+
+#game-status-mensaje {
+    margin-top: auto; 
+    padding-top: 10px; 
+    font-weight: bold;
+}
+
+#seleccion-jugador-contenedor {
+    background-color: rgba(22, 27, 34, 0.2); 
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+    width: 90%;
+    max-width: 500px; 
+    margin-top: 10vh;
+    text-align: center;
+    border: 1px solid #30363d; 
+}
+
+#seleccion-jugador-contenedor h1 {
+    margin-top: 0;
+    color: #30a7d8; 
+}
+
+#seleccion-jugador-contenedor label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-align: left;
+}
+
+#seleccion-jugador-contenedor select,
+#seleccion-jugador-contenedor button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    border: 1px solid #50555c;
+    background-color: #21262d;
+    color: #f0f6fc;
+    box-sizing: border-box; 
+}
+
+#seleccion-jugador-contenedor button {
+    background-color: #30a7d8;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+#seleccion-jugador-contenedor button:disabled {
+    background-color: #30363d;
+    cursor: not-allowed;
+    opacity: 0.6;
+}

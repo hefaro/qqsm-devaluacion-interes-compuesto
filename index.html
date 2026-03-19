@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quién Quiere Ser Millonario? 💰</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+    <div id="seleccion-jugador-contenedor" class="modal-seleccion">
+        <h1>¡Bienvenido a El Millonario!</h1>
+        <p>Selecciona tu grupo y tu nombre para empezar.</p>
+
+        <label for="group-select">¿Cuál grupo deseas llamar?</label>
+        <select id="group-select">
+            <option value="">-- Seleccionar Grupo --</option>
+            <option value="8-3">8-3</option>
+            <option value="8-4">8-4</option>
+            <option value="9-1">9-1</option>
+            <option value="9-2">9-2</option>
+            <option value="9-3">9-3</option>
+            <option value="9-4">9-4</option>
+        </select>
+
+        <label for="player-select" style="margin-top: 15px; display: block;">Elige un jugador:</label>
+        <select id="player-select" disabled>
+            <option value="">Selecciona un grupo primero...</option>
+        </select>
+        <button id="iniciar-juego-btn-seleccion" disabled>Iniciar Juego</button>
+        <p id="status-mensaje" class="status-mensaje"></p> 
+    </div>
+    <div class="contenedor-juego" style="display:none;">
+        
+        <div class="pregunta-seccion">
+            <div id="pregunta-texto" class="pregunta-texto">
+                Haz clic en "Iniciar Juego" para comenzar.
+            </div>
+            
+            <div class="opciones-contenedor">
+                <button class="opcion" id="opcion-a" data-opcion="A">A: Opción A</button>
+                <button class="opcion" id="opcion-b" data-opcion="B">B: Opción B</button>
+                <button class="opcion" id="opcion-c" data-opcion="C">C: Opción C</button>
+                <button class="opcion" id="opcion-d" data-opcion="D">D: Opción D</button>
+            </div>
+        </div>
+
+        <div class="info-seccion">
+            
+            <div class="comodines-contenedor">
+                <h4>Comodines</h4>
+                <button id="comodin-5050" class="comodin">50:50</button>
+                <button id="comodin-llamada" class="comodin" disabled>Llamada</button>
+                <button id="comodin-publico" class="comodin" disabled>Público</button>
+                
+                <div id="timer-contenedor">
+                    Tiempo: <span id="timer-display">45</span>s
+                </div>
+                
+                <h4 style="margin-top: 10px;">Premio de la Pregunta: <span id="premio-actual">$0</span></h4>
+            </div>
+            
+            <div class="marcador-contenedor">
+                <h4>Marcador de Premios</h4>
+                <ul id="marcador-lista">
+                    </ul>
+            </div>
+            
+            <p id="game-status-mensaje" class="status-mensaje"></p>
+        </div>
+    </div>
+
+
+<script src="comunicacion_com5A.js"></script>
+    <script src="preguntas.js"></script> <script src="script.js"></script>
+
+</body>
+</html>
